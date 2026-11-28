@@ -15,6 +15,8 @@ OUTPUT = Path.cwd() / f"VitalDB_Case{CASE_ID}_Explorer.xlsx"
 # 1. 데이터 불러오기
 # =====================================
 
+pd.read_pickle("data/cases.pkl")
+
 clinical_all = pd.read_csv(
     "https://api.vitaldb.net/cases"
 )
@@ -207,3 +209,12 @@ print("\nExcel 저장 완료!")
 print(OUTPUT)
 print("Numeric data shape:", df.shape)
 print("Track count:", len(all_track_names))
+
+
+
+import os
+os.makedirs("data", exist_ok=True)
+clinical_all.to_pickle("data/cases.pkl")
+tracks_all.to_pickle("data/trks.pkl")
+labs_all.to_pickle("data/labs.pkl")
+df.to_pickle("data/case1_vital.pkl")
